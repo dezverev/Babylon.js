@@ -1,0 +1,87 @@
+# =========================================================
+# Babylon.js doc-fork prune manifest
+# =========================================================
+# This file is the source of truth for files removed from
+# this fork. After every `git pull upstream master`, run
+# `node dezverev/claude/prune/prune.mjs` to re-apply.
+#
+# Format:
+#   - Lines starting with `#` are comments
+#   - Blank lines are ignored
+#   - A line without glob chars is matched as exact path OR
+#     directory prefix (matches dir + all files inside)
+#   - `**` matches any path segments
+#   - `*` matches any non-slash chars
+#
+# To inspect what would happen without changing anything:
+#   node dezverev/claude/prune/prune.mjs --dry-run
+# =========================================================
+
+
+# ---- Root-level dev/build/CI infrastructure -------------
+.azure-pipelines
+# .github is partially pruned: keep architecture/, instructions/,
+# copilot-instructions.md, and product-inventory.md (high-value reference);
+# nuke the dev/CI/workflow bits below.
+.github/workflows
+.github/scripts
+.github/ISSUE_TEMPLATE
+.github/ISSUE_TEMPLATE.md
+.github/aw
+.github/skills
+.github/agents
+.githooks
+.vscode
+scripts
+eslint.config.mjs
+.prettierrc
+.prettierignore
+.editorconfig
+.hintrc
+.npmrc
+lerna.json
+nx.json
+package-lock.json
+playwright.config.ts
+playwright.browserstack.config.ts
+playwright.devhost.config.ts
+vitest.config.mts
+vitest.setup.ts
+tsconfig.build.json
+tsconfig.test.json
+tsconfig.devpackages.json
+tsconfig.smartFilters.json
+tsdoc.json
+CNAME
+CNAME.txt
+.gitattributes
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+contributing.md
+
+
+# ---- Whole packages that are pure dev/build infra -------
+packages/dev/buildTools
+packages/tools/tests
+packages/tools/testsMemoryLeaks
+packages/tools/testTools
+packages/tools/eslintBabylonPlugin
+packages/tools/devHost
+packages/tools/babylonServer
+packages/tools/snippetLoader
+
+
+# ---- Use-cases not in scope -----------------------------
+packages/dev/lottiePlayer
+
+
+# ---- Public package build helpers -----------------------
+packages/public/rollupUMDHelper.mjs
+packages/public/rollupUtils.mjs
+packages/public/viteToolsHelper.mjs
+
+
+# ---- Per-package noise (globs) --------------------------
+packages/**/tsconfig.build.json
+packages/**/tsconfig.test.json
+packages/**/tsconfig.es6-smoke.json

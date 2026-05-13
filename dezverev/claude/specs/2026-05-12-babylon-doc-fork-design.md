@@ -62,7 +62,7 @@ Grouped by intent. Concrete paths/globs go in `manifest.txt`.
 
 ### Root-level dev/build/CI infrastructure
 - `.azure-pipelines/` — Babylon's Azure CI
-- `.github/` — entire directory (CI workflows, Babylon's own copilot/agents docs, ISSUE_TEMPLATE, internal scripts) — not relevant to a reference fork
+- `.github/` (partial) — nuke `workflows/`, `scripts/`, `ISSUE_TEMPLATE/`, `ISSUE_TEMPLATE.md`, `aw/`, `skills/`, `agents/`. **Keep** `architecture/` (17 per-package architecture docs), `instructions/` (~20 coding/convention docs), `copilot-instructions.md`, `product-inventory.md` — all high-value reference content for agents
 - `.githooks/` — git hooks used during Babylon dev
 - `.vscode/` — IDE settings for Babylon developers
 - `scripts/` — release/changelog/version/lint scripts
